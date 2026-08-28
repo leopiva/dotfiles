@@ -12,7 +12,8 @@
 
     set $logout  ~/.config/sway/logout.sh
     set $lock ~/.config/sway/lock.sh
-    set $brightness_file ~/.config/sway/brightness-before-idle.txt
+    set $brightness_idle_file ~/.config/sway/brightness-before-idle.txt
+    set $brightness_control ~/.config/sway/brightness-control.sh
 
     set $cl_high #8be8bb
     set $cl_back #231f20
@@ -69,8 +70,8 @@ include "/etc/sway/config.d/50-systemd-user.conf"
 
 # Autolock & suspend
 exec swayidle -w \
-    timeout 600 'brightnessctl get > $brightness_file && brightnessctl set 1%' \
-    resume 'brightnessctl set $(cat $brightness_file)' \
+    timeout 600 'brightnessctl get > $brightness_idle_file && brightnessctl set 1%' \
+    resume 'brightnessctl set $(cat $brightness_idle_file)' \
     \
     timeout 615 '$lock' \
     timeout 617 'systemctl suspend-then-hibernate' \
@@ -116,8 +117,8 @@ exec swayidle -w \
     bindsym $mod+Shift+d exec $lock
     bindsym $mod+Shift+e exec "$logout $lock"
 
-    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
-    bindsym --locked XF86MonBrightnessUp exec brightnessctl set +5%
+    bindsym --locked XF86MonBrightnessDown exec $brightness_control down 5
+    bindsym --locked XF86MonBrightnessUp exec $brightness_control up 5
     bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
     bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- -l 1.0
     bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ -l 1.0
