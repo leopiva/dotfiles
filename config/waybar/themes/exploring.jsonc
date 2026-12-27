@@ -21,6 +21,7 @@
         "network",
         "bluetooth",
         "battery",
+        "power-profiles-daemon",
         "custom/power"
     ],
 
@@ -152,11 +153,6 @@
 		"tooltip": false,
 		"on-click":"~/.config/sway/logout.sh ~/.config/sway/lock.sh"
     },
-    // "custom/chatgpt": {
-    //     "format": "󱜸",
-    //     "on-click": "firefox --new-window https://chatgpt.com",
-    //     "tooltip": false
-    // },
     "custom/menu": {
         "format": "󰍉",
         "on-click": "fuzzel --anchor top-right --x-margin 150 --y-margin 5 --lines 24 --width 13",

@@ -48,19 +48,19 @@
     # SwayFX additional options:
         blur enable
         blur_radius 4
-        shadows enable
-        shadow_blur_radius 30
-        shadow_color #000000aa
-        shadow_offset 25 25
+
+        # shadows enable
+        # shadow_blur_radius 30
+        # shadow_color #000000aa
+        # shadow_offset 25 25
 
         layer_effects "waybar" {
             blur enable;
             corner_radius 16;
         }
 
-        animation_duration_ms 150
+        # animation_duration_ms 150
         corner_radius 20
-        default_dim_inactive 0.15
 
 # Bar and background
 bar {
@@ -76,10 +76,10 @@ exec swayidle -w \
     timeout 600 'brightnessctl get > $brightness_idle_file && brightnessctl set 1%' \
     resume 'brightnessctl set $(cat $brightness_idle_file)' \
     \
-    timeout 615 '$lock' \
+    timeout 615 'pgrep -x swaylock || $lock' \
     timeout 617 'systemctl suspend-then-hibernate' \
     resume 'swaymsg "output * power on"' \
-    before-sleep '$lock'
+    before-sleep 'pgrep -x swaylock || $lock'
 
 # Input/output configuration: get names of inputs by running: swaymsg -t get_inputs|get_outputs
 
@@ -95,6 +95,7 @@ exec swayidle -w \
         tap enabled
         natural_scroll enabled
         middle_emulation enabled
+        drag_lock disabled
     }
 
     # Monitors

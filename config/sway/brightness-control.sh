@@ -11,19 +11,17 @@ percent=$((current * 100 / max))
 
 case "$direction" in
     down)
-        if [ "$percent" -le 1 ]; then
-            brightnessctl set 0
-        elif [ "$percent" -le "$step" ]; then
-            brightnessctl set 1%
+        if [ "$percent" -le "$step" ] && [ "$current" -gt 1 ]; then
+            brightnessctl set 1
         else
             brightnessctl set "$step%-"
         fi
         ;;
 
     up)
-        if [ "$percent" -eq 0 ]; then
-            brightnessctl set 1%
-        elif [ "$percent" -le 1 ]; then
+        if [ "$current" -eq 0 ]; then
+            brightnessctl set 1
+        elif [ "$current" -le 1 ]; then
             brightnessctl set "$step%"
         else
             brightnessctl set "$step%+"
@@ -31,7 +29,6 @@ case "$direction" in
         ;;
 
     *)
-        echo "Uso: $0 {up|down} [step]"
         exit 1
         ;;
 esac
